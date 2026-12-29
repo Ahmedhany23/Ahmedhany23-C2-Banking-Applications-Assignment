@@ -35,8 +35,14 @@ var dailyLimit = 10000m;
 int notes200 = 20;
 int notes100 = 30;
 decimal totalWithdrawn = 0m;
+var DepositLimit = 20000m;
+decimal totalDeposited = 0m;
+
 
 bool isRunning = true;
+
+
+
 
 while (isRunning)
 {
@@ -80,7 +86,7 @@ while (isRunning)
             }
             else
             {
-             
+
                 int used200 = Math.Min((int)(amount / 200), notes200); // Calculate how many 200 EGP notes can be used
                 int used100 = (int)((amount - used200 * 200) / 100); // Calculate how many 100 EGP notes are needed for the remaining amount
 
@@ -102,7 +108,60 @@ while (isRunning)
             break;
 
         case "3":
-            Console.WriteLine("Deposit is coming soon.");
+            Console.Write("How many banknotes? ");
+
+            if (!int.TryParse(Console.ReadLine(), out int noteCount) || noteCount <= 0)
+            {
+                Console.WriteLine("Please enter a whole number greater than zero.");
+                break;
+            }
+
+            decimal accepted = 0m;
+            int added200 = 0;
+            int added100 = 0;
+
+            for (int i = 1; i <= noteCount; i++)
+            {
+                Console.Write($"Banknote {i}: ");
+
+                if (!int.TryParse(Console.ReadLine(), out int note) || (note != 100 && note != 200))
+                {
+                    Console.WriteLine("Rejected: only 100 and 200 EGP notes are accepted.");
+                    continue; // go to the next banknote
+                }
+
+                if (accepted + note > DepositLimit)
+                {
+                    Console.WriteLine($"Deposit limit of {DepositLimit:N0} EGP reached. This note was not accepted.");
+                    break; // stop taking banknotes
+                }
+
+                accepted += note;
+
+                if (note == 200)
+                {
+                    added200++;
+                }
+                else
+                {
+                    added100++;
+                }
+
+            }
+
+
+            if (accepted == 0)
+            {
+                Console.WriteLine("No deposit was made.");
+            }
+            else
+            {
+                balance += accepted; // increase the balance
+                totalDeposited += accepted; // increase the total deposited amount
+                notes200 += added200; // increase the number of 200 EGP notes in the ATM
+                notes100 += added100; // increase the number of 100 EGP notes in the ATM
+                Console.WriteLine($"Accepted total: {accepted:N2} EGP");
+            }
             break;
 
         case "4":
@@ -114,7 +173,6 @@ while (isRunning)
             Console.WriteLine("Invalid choice. Please enter a number from 1 to 4.");
             break;
     }
-
 
 }
 
