@@ -28,7 +28,8 @@ if (!isAuthenticated)
 }
 
 
-var balance = 15000m;
+var OpeningBalance = 15000m;
+var balance = OpeningBalance;
 var minWithdrawal = 100m;
 var maxWithdrawal = 5000m;
 var dailyLimit = 10000m;
@@ -166,7 +167,13 @@ while (isRunning)
 
         case "4":
             isRunning = false;
-            Console.WriteLine("Goodbye.");
+
+            Console.WriteLine("\n===== SESSION SUMMARY =====");
+            Console.WriteLine($"Opening balance : {OpeningBalance:N2} EGP");
+            Console.WriteLine($"Total withdrawn : {totalWithdrawn:N2} EGP");
+            Console.WriteLine($"Total deposited : {totalDeposited:N2} EGP");
+            Console.WriteLine($"Final balance : {balance:N2} EGP");
+            Console.WriteLine($"Balance status : {(balance < OpeningBalance ? "Decreased" : balance > OpeningBalance ? "Increased" : "unchanged")}");
             break;
 
         default:
