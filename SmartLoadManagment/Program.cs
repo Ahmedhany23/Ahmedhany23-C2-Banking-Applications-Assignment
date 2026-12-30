@@ -232,3 +232,79 @@ if (isApproved)
         openingBalance = closingBalance;
     }
 }
+
+// Story 2.6 - Final Financing Report
+
+string doubleLine = new string('=', 94);
+string line = new string('-', 94);
+
+Console.WriteLine($"\n{doubleLine}");
+Console.WriteLine("SMART LOAN MANAGEMENT SYSTEM - FINANCING REPORT");
+Console.WriteLine(doubleLine);
+Console.WriteLine($"Customer Reference : {reference}");
+Console.WriteLine($"Application Date : {applicationDate:dd/MM/yyyy}");
+
+Console.WriteLine($"{line}\nCUSTOMER PROFILE");
+Console.WriteLine($"Full Name : {fullName}");
+Console.WriteLine($"National ID : {maskedId}");
+Console.WriteLine($"Email : {email}");
+Console.WriteLine($"Email Provider : {emailProvider}");
+Console.WriteLine($"Date of Birth : {birthDate:dd/MM/yyyy}");
+Console.WriteLine($"Age : {age} years");
+Console.WriteLine($"Employment Start Date : {employmentDate:dd/MM/yyyy}");
+Console.WriteLine($"Employment Duration : {employmentMonths} months");
+
+Console.WriteLine($"{line}\nREQUESTED FINANCING");
+Console.WriteLine($"Financing Amount : {loanAmount:N2} EGP");
+Console.WriteLine($"Financing Duration : {months} months");
+Console.WriteLine($"Annual Interest Rate : {annualRate:F2}%");
+
+Console.WriteLine($"{line}\nFINANCIAL POSITION");
+Console.WriteLine($"Monthly Net Income : {income:N2} EGP");
+Console.WriteLine($"Monthly Living Expenses : {expenses:N2} EGP");
+Console.WriteLine($"Existing Monthly Debt Payments : {debts:N2} EGP");
+Console.WriteLine($"Disposable Income Before Financing : {disposableIncome:N2} EGP");
+Console.WriteLine($"Current Debt-to-Income Ratio : {currentRatio:F2}%");
+Console.WriteLine($"Total Monthly Debt After Financing : {totalDebt:N2} EGP");
+Console.WriteLine($"Updated Debt-to-Income Ratio : {updatedRatio:F2}%");
+Console.WriteLine($"Remaining Monthly Income : {remainingIncome:N2} EGP");
+
+Console.WriteLine($"{line}\nFINANCING PLANS COMPARISON");
+Console.WriteLine($"{"EGP",-22}{"Flat Interest",18}{"Reducing Balance",20}{"Difference",16}");
+Console.WriteLine($"{"Monthly Installment",-22}{flatInstallment,18:N2}{installment,20:N2}{Math.Abs(flatInstallment - installment),16:N2}");
+Console.WriteLine($"{"Total Interest",-22}{flatInterest,18:N2}{reducingInterest,20:N2}{Math.Abs(flatInterest - reducingInterest),16:N2}");
+Console.WriteLine($"{"Total Repayment",-22}{flatTotal,18:N2}{reducingTotal,20:N2}{Math.Abs(flatTotal - reducingTotal),16:N2}");
+Console.WriteLine($"Lower Total Cost : {lowerCost}");
+
+Console.WriteLine($"{line}\nRISK AND ELIGIBILITY");
+Console.WriteLine($"Risk Classification : {risk}");
+Console.WriteLine($"Application Decision : {(isApproved ? "APPROVED" : "REJECTED")}");
+
+if (!isApproved)
+{
+    Console.Write($"Rejection Reasons:\n{reasons}");
+}
+else
+{
+    Console.WriteLine($"First Payment Date : {applicationDate.AddMonths(1):dd/MM/yyyy}");
+    Console.WriteLine($"Final Payment Date : {applicationDate.AddMonths(months):dd/MM/yyyy}");
+
+    Console.WriteLine($"{line}\nMONTHLY REPAYMENT SCHEDULE (REDUCING BALANCE, EGP)");
+    Console.WriteLine($"{"No.",-5}{"Due Date",-12}{"Opening",14}{"Payment",12}{"Interest",12}{"Principal",12}{"Closing",14}");
+
+    decimal openingBalance = loanAmount;
+
+    for (int i = 1; i <= months; i++)
+    {
+        DateTime dueDate = applicationDate.AddMonths(i);
+        decimal interest = Math.Round(openingBalance * monthlyRate, 2, MidpointRounding.AwayFromZero);
+        decimal payment = i == months ? openingBalance + interest : installment;
+        decimal principal = payment - interest;
+        decimal closingBalance = openingBalance - principal;
+
+        Console.WriteLine($"{i,-5}{dueDate,-12:dd/MM/yyyy}{openingBalance,14:N2}{payment,12:N2}{interest,12:N2}{principal,12:N2}{closingBalance,14:N2}");
+        openingBalance = closingBalance;
+    }
+}
+
+Console.WriteLine(doubleLine);
