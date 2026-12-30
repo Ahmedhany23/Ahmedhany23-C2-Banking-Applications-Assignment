@@ -169,3 +169,37 @@ Console.WriteLine($"Current Debt-to-Income Ratio       : {currentRatio:F2}%");
 Console.WriteLine($"Total Monthly Debt After Financing : {totalDebt:N2} EGP");
 Console.WriteLine($"Updated Debt-to-Income Ratio       : {updatedRatio:F2}%");
 Console.WriteLine($"Remaining Monthly Income           : {remainingIncome:N2} EGP");
+
+
+// Story 2.4 - Eligibility and Risk
+string reasons = "";
+if (age < 21 || age > 60)
+    reasons += "- Customer age must be between 21 and 60 years.\n";
+if (income < 5000)
+    reasons += "- Monthly net income must be at least 5,000.00 EGP.\n";
+if (employmentMonths < 6)
+    reasons += "- Employment duration must be at least 6 completed months.\n";
+if (months < 6 || months > 60)
+    reasons += "- Financing duration must be between 6 and 60 months.\n";
+if (loanAmount > 500000)
+    reasons += "- Requested financing amount must not exceed 500,000.00 EGP.\n";
+if (updatedRatio > 40)
+    reasons += "- Updated debt-to-income ratio must not exceed 40.00%.\n";
+if (remainingIncome < 2000)
+    reasons += "- Remaining monthly income must be at least 2,000.00 EGP.\n";
+
+
+bool isApproved = reasons == "";
+
+string risk;
+if (updatedRatio <= 20) risk = "Low Risk";
+else if (updatedRatio <= 30) risk = "Medium Risk";
+else if (updatedRatio <= 40) risk = "High Risk";
+else risk = "Unacceptable Risk";
+
+Console.WriteLine($"\nRisk Classification  : {risk}");
+Console.WriteLine($"Application Decision : {(isApproved ? "APPROVED" : "REJECTED")}");
+if (!isApproved)
+{
+    Console.WriteLine($"Rejection Reasons:\n{reasons}");
+}
