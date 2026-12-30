@@ -111,3 +111,47 @@ if (applicationDate.Day < employmentDate.Day) employmentMonths--;
 
 Console.WriteLine($"\n{reference}\n{fullName}\n{maskedId}\n{email} ({emailProvider})");
 Console.WriteLine($"Age: {age} years, Employment: {employmentMonths} months");
+
+// Story 2.3 - Financing Plans and Comparison
+decimal monthlyRate = annualRate / 100 / 12;
+
+// Flat interest
+
+decimal flatInterest = Math.Round(loanAmount * annualRate / 100 * months / 12, 2, MidpointRounding.AwayFromZero);
+decimal flatTotal = loanAmount + flatInterest;
+decimal flatInstallment = Math.Round(flatTotal / months, 2, MidpointRounding.AwayFromZero);
+
+// Reducing balance (0% needs its own formula)
+decimal installment;
+if (annualRate == 0)
+{
+    installment = loanAmount / months;
+}
+else
+{
+    decimal discount = (decimal)Math.Pow((double)(1 + monthlyRate), -months);
+    installment = loanAmount * monthlyRate / (1 - discount);
+}
+installment = Math.Round(installment, 2, MidpointRounding.AwayFromZero);
+
+// Total interest comes from the repayment schedule
+decimal remaining = loanAmount;
+decimal reducingInterest = 0m;
+for (int i = 1; i <= months; i++)
+{
+    decimal interest = Math.Round(remaining * monthlyRate, 2, MidpointRounding.AwayFromZero);
+    decimal principal = i == months ? remaining : installment - interest; // last payment closes the loan
+    reducingInterest += interest;
+    remaining -= principal;
+}
+decimal reducingTotal = loanAmount + reducingInterest;
+
+string lowerCost = "Both cost the same";
+if (reducingTotal < flatTotal) lowerCost = "Reducing Balance";
+else if (flatTotal < reducingTotal) lowerCost = "Flat Interest";
+
+Console.WriteLine($"\n{"EGP",-22}{"Flat",15}{"Reducing",15}{"Difference",15}");
+Console.WriteLine($"{"Monthly Installment",-22}{flatInstallment,15:N2}{installment,15:N2}{Math.Abs(flatInstallment - installment),15:N2}");
+Console.WriteLine($"{"Total Interest",-22}{flatInterest,15:N2}{reducingInterest,15:N2}{Math.Abs(flatInterest - reducingInterest),15:N2}");
+Console.WriteLine($"{"Total Repayment",-22}{flatTotal,15:N2}{reducingTotal,15:N2}{Math.Abs(flatTotal - reducingTotal),15:N2}");
+Console.WriteLine($"Lower Total Cost : {lowerCost}");
