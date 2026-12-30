@@ -155,3 +155,17 @@ Console.WriteLine($"{"Monthly Installment",-22}{flatInstallment,15:N2}{installme
 Console.WriteLine($"{"Total Interest",-22}{flatInterest,15:N2}{reducingInterest,15:N2}{Math.Abs(flatInterest - reducingInterest),15:N2}");
 Console.WriteLine($"{"Total Repayment",-22}{flatTotal,15:N2}{reducingTotal,15:N2}{Math.Abs(flatTotal - reducingTotal),15:N2}");
 Console.WriteLine($"Lower Total Cost : {lowerCost}");
+
+// Story 2.2 - Financial Assessment
+
+decimal disposableIncome = income - expenses - debts;
+decimal currentRatio = debts / income * 100;
+decimal totalDebt = debts + installment;
+decimal updatedRatio = totalDebt / income * 100;
+decimal remainingIncome = income - expenses - totalDebt;
+
+Console.WriteLine($"\nDisposable Income Before Financing : {disposableIncome:N2} EGP");
+Console.WriteLine($"Current Debt-to-Income Ratio       : {currentRatio:F2}%");
+Console.WriteLine($"Total Monthly Debt After Financing : {totalDebt:N2} EGP");
+Console.WriteLine($"Updated Debt-to-Income Ratio       : {updatedRatio:F2}%");
+Console.WriteLine($"Remaining Monthly Income           : {remainingIncome:N2} EGP");
