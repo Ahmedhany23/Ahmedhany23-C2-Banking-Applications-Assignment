@@ -199,7 +199,36 @@ else risk = "Unacceptable Risk";
 
 Console.WriteLine($"\nRisk Classification  : {risk}");
 Console.WriteLine($"Application Decision : {(isApproved ? "APPROVED" : "REJECTED")}");
+
 if (!isApproved)
 {
     Console.WriteLine($"Rejection Reasons:\n{reasons}");
+}
+
+// Story 2.5 - Repayment Schedule (approved applications only)
+
+if (isApproved)
+{
+    Console.WriteLine($"\nFirst Payment Date : {applicationDate.AddMonths(1):dd/MM/yyyy}");
+    Console.WriteLine($"Final Payment Date : {applicationDate.AddMonths(months):dd/MM/yyyy}");
+
+    Console.WriteLine("\nMONTHLY REPAYMENT SCHEDULE (REDUCING BALANCE, EGP)");
+    Console.WriteLine($"{"No.",-5}{"Due Date",-12}{"Opening",14}{"Payment",12}{"Interest",12}{"Principal",12}{"Closing",14}");
+
+    decimal openingBalance = loanAmount;
+
+    for (int i = 1; i <= months; i++)
+    {
+        DateTime dueDate = applicationDate.AddMonths(i);
+        decimal interest = Math.Round(openingBalance * monthlyRate, 2, MidpointRounding.AwayFromZero);
+
+        // The final payment clears whatever is left
+        decimal payment = i == months ? openingBalance + interest : installment;
+        decimal principal = payment - interest;
+        decimal closingBalance = openingBalance - principal;
+
+        Console.WriteLine($"{i,-5}{dueDate,-12:dd/MM/yyyy}{openingBalance,14:N2}{payment,12:N2}{interest,12:N2}{principal,12:N2}{closingBalance,14:N2}");
+
+        openingBalance = closingBalance;
+    }
 }
